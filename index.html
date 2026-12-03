@@ -824,10 +824,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
           <div class="form-success-title">Kamu sudah terdaftar!</div>
           <div class="form-success-sub">Terima kasih sudah bergabung di waitlist KosNow. Kami akan menghubungi kamu saat platform siap diluncurkan di Tembalang!</div>
         </div>
-
-        <div class="form-counter">
-          Sudah <strong id="lead-count">...</strong> orang terdaftar di waitlist KosNow
-        </div>
       </div>
     </div>
   </div>
@@ -886,6 +882,8 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 <div id="toast" class="toast"></div>
 
 <script type="module">
+const WEB3FORMS_KEY = '18f8acda-da59-430d-adb9-b85860b98c3b';
+
 function showToast(msg, duration = 3500) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -911,41 +909,6 @@ function trackGaLead(formName, role) {
   }
 }
 
-let db = null;
-let leadCount = 0;
-
-async function initDb() {
-  try {
-    db = await claude.use('db');
-  } catch { db = null; }
-}
-
-async function trackPageView() {
-  if (!db) return;
-  try {
-    const ref = db.doc('stats/global');
-    const snap = await ref.get();
-    const data = snap.exists ? snap.data() : {};
-    const views = (data.views || 0) + 1;
-    leadCount = data.leads || 0;
-    await ref.set({ views, leads: leadCount });
-
-    const nvc = document.getElementById('nav-view-count');
-    if (nvc) {
-      nvc.innerHTML = `<span>${views.toLocaleString('id')}</span> kunjungan`;
-      nvc.title = `Total kunjungan halaman ini: ${views}`;
-    }
-    updateLeadCount(leadCount);
-  } catch (e) {
-    console.warn('Analytics error:', e);
-  }
-}
-
-function updateLeadCount(n) {
-  const el = document.getElementById('lead-count');
-  if (el) el.textContent = n > 0 ? n.toLocaleString('id') : '...';
-}
-
 async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
   const form = document.getElementById(formId);
   const submit = document.getElementById(submitId);
@@ -958,8 +921,8 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
     const name = form.querySelector('[name="name"]').value.trim();
     const email = form.querySelector('[name="email"]').value.trim();
     const role = form.querySelector('[name="role"]').value;
-    const phone = form.querySelector('[name="phone"]')?.value.trim() || '';
-    const prodi = form.querySelector('[name="prodi"]')?.value.trim() || '';
+    const phone = form.querySelector('[name="phone"]')?.value.trim() || '-';
+    const prodi = form.querySelector('[name="prodi"]')?.value.trim() || '-';
 
     if (!name || !email || !role) {
       setStatus(statusEl, '⚠️ Lengkapi semua field yang wajib diisi.', 'error');
@@ -972,52 +935,52 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
 
     submit.disabled = true;
     submit.textContent = 'Mendaftarkan...';
-    setStatus(statusEl, '⏳ Menyimpan pendaftaran...', 'info');
+    setStatus(statusEl, '⏳ Mengirim pendaftaran...', 'info');
 
-    trackGaLead(isHero ? 'hero_waitlist_form' : 'waitlist_form', role);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Waitlist KosNow Baru: ${name} (${role})`,
+          from_name: 'KosNow Waitlist',
+          Nama: name,
+          Email: email,
+          Peran: role,
+          No_WhatsApp: phone,
+          Prodi_Instansi: prodi,
+          Sumber_Form: isHero ? 'Hero Form' : 'Main Form'
+        })
+      });
 
-    if (db) {
-      try {
-        const leadsCol = db.collection('leads');
-        await leadsCol.add({
-          name,
-          email,
-          role,
-          phone: phone || null,
-          prodi: prodi || null,
-          source: isHero ? 'hero_form' : 'main_form',
-          timestamp: new Date().toISOString(),
-        });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message || 'Gagal mengirim form');
 
-        const statsRef = db.doc('stats/global');
-        const snap = await statsRef.get();
-        const data = snap.exists ? snap.data() : {};
-        const newLeads = (data.leads || 0) + 1;
-        await statsRef.set({ ...data, leads: newLeads });
-        updateLeadCount(newLeads);
-        leadCount = newLeads;
-      } catch (dbErr) {
-        console.warn('DB save error:', dbErr);
+      trackGaLead(isHero ? 'hero_waitlist_form' : 'waitlist_form', role);
+
+      if (!isHero) {
+        document.getElementById('main-form-container').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      } else {
+        form.style.display = 'none';
+        const heroForm = document.querySelector('.hero-form');
+        if (heroForm) {
+          heroForm.innerHTML =
+            '<div style="text-align:center;padding:1rem">' +
+            '<div style="font-size:2rem;margin-bottom:.5rem">🎉</div>' +
+            '<div style="font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.35rem">Kamu sudah terdaftar!</div>' +
+            '<div style="font-size:.85rem;color:rgba(255,255,255,.65)">Terima kasih telah bergabung di waitlist KosNow.</div>' +
+            '</div>';
+        }
       }
-    }
 
-    if (!isHero) {
-      document.getElementById('main-form-container').style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-    } else {
-      form.style.display = 'none';
-      const heroForm = document.querySelector('.hero-form');
-      if (heroForm) {
-        heroForm.innerHTML =
-          '<div style="text-align:center;padding:1rem">' +
-          '<div style="font-size:2rem;margin-bottom:.5rem">🎉</div>' +
-          '<div style="font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.35rem">Kamu sudah terdaftar!</div>' +
-          '<div style="font-size:.85rem;color:rgba(255,255,255,.65)">Terima kasih telah bergabung di waitlist KosNow.</div>' +
-          '</div>';
-      }
+      showToast('✅ Pendaftaran waitlist berhasil!');
+    } catch (err) {
+      submit.disabled = false;
+      submit.textContent = isHero ? 'Daftar Waitlist Sekarang →' : '🚀 Daftar Waitlist Gratis';
+      setStatus(statusEl, '⚠️ Gagal mengirim data. Coba lagi sebentar.', 'error');
     }
-
-    showToast('✅ Pendaftaran waitlist berhasil!');
   });
 }
 
@@ -1040,13 +1003,9 @@ function initScrollAnimations() {
   });
 }
 
-(async () => {
-  await initDb();
-  await trackPageView();
-  handleLeadSubmit('hero-lead-form', 'hero-submit', 'hero-status', true);
-  handleLeadSubmit('main-lead-form', 'main-lead-submit', 'main-status', false);
-  initScrollAnimations();
-})();
+handleLeadSubmit('hero-lead-form', 'hero-submit', 'hero-status', true);
+handleLeadSubmit('main-lead-form', 'main-lead-submit', 'main-status', false);
+initScrollAnimations();
 </script>
 </body>
 </html>
