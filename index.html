@@ -8,8 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH3P33J0M1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH3P33J0M1');
+</script>
 <style>
-/* ── Reset & Base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 body{font-family:'Inter',sans-serif;background:#fff;color:#1E293B;-webkit-font-smoothing:antialiased}
@@ -18,7 +24,6 @@ a{text-decoration:none;color:inherit}
 ul{list-style:none}
 button,input,select,textarea{font-family:inherit}
 
-/* ── Design Tokens ── */
 :root{
   --navy:#1D3557;
   --navy-dark:#0F2942;
@@ -42,7 +47,6 @@ button,input,select,textarea{font-family:inherit}
   --transition:.2s ease;
 }
 
-/* ── Utilities ── */
 .container{max-width:1120px;margin:0 auto;padding:0 1.25rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
      padding:.75rem 1.75rem;border-radius:var(--radius-sm);font-weight:700;
@@ -72,7 +76,6 @@ button,input,select,textarea{font-family:inherit}
   .section-sub{font-size:1.1rem}
 }
 
-/* ── Navbar ── */
 nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
     backdrop-filter:blur(12px);border-bottom:1px solid var(--lgray)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;
@@ -87,7 +90,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 #nav-view-count span{font-weight:700;color:var(--teal)}
 @media(min-width:768px){.nav-links{display:flex}}
 
-/* ── Hero ── */
 .hero{background:linear-gradient(135deg,var(--navy) 0%,#1a4a7a 60%,#0d3060 100%);
       padding:5rem 0 4rem;overflow:hidden;position:relative}
 .hero::before{content:'';position:absolute;inset:0;
@@ -107,7 +109,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
                   background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);
                   border:1px solid rgba(255,255,255,.15)}
 
-/* Hero Form */
 .hero-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
            border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(8px)}
 .hero-form h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.35rem}
@@ -125,7 +126,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .form-submit{width:100%;padding:.85rem;margin-top:.5rem;font-size:.95rem}
 .form-privacy{font-size:.72rem;color:rgba(255,255,255,.45);text-align:center;margin-top:.75rem}
 
-/* Phone Mockup */
 .phone-wrap{display:flex;justify-content:center;position:relative}
 .phone{width:280px;background:var(--navy-dark);border-radius:36px;
        border:3px solid rgba(255,255,255,.12);overflow:hidden;
@@ -164,14 +164,12 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .phone-cta-btn{background:var(--teal);color:#fff;width:100%;border:none;border-radius:8px;
                padding:.55rem;font-size:.78rem;font-weight:700;cursor:default;border-radius:6px}
 
-/* ── Stats Bar ── */
 .stats-bar{background:var(--navy);padding:2.5rem 0}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;text-align:center}
 @media(min-width:600px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
 .stat-num{font-size:2.2rem;font-weight:900;color:var(--teal);line-height:1}
 .stat-label{font-size:.82rem;color:rgba(255,255,255,.65);margin-top:.35rem;line-height:1.4}
 
-/* ── Problem ── */
 .problem{padding:5rem 0;background:var(--lgray)}
 .problem-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:2.5rem}
 @media(min-width:600px){.problem-grid{grid-template-columns:1fr 1fr}}
@@ -184,7 +182,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .problem-stat{display:inline-block;margin-top:.75rem;font-size:.78rem;font-weight:700;
               color:var(--red);background:var(--lred);padding:.2rem .6rem;border-radius:4px}
 
-/* ── Solution / Features ── */
 .solution{padding:5rem 0}
 .features-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:3rem}
 @media(min-width:600px){.features-grid{grid-template-columns:1fr 1fr}}
@@ -205,7 +202,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .feat-bullet{display:flex;align-items:flex-start;gap:.5rem;font-size:.85rem;color:var(--dgray)}
 .feat-bullet::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:.05rem}
 
-/* ── How It Works ── */
 .how{padding:5rem 0;background:var(--lgray)}
 .steps-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:3rem}
 @media(min-width:600px){.steps-grid{grid-template-columns:repeat(2,1fr)}}
@@ -222,7 +218,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
                 font-size:1.2rem;color:var(--mgray);z-index:1}
 @media(min-width:900px){.step-connector{display:block}}
 
-/* ── Social Proof ── */
 .social{padding:5rem 0}
 .testimonials{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:3rem}
 @media(min-width:600px){.testimonials{grid-template-columns:1fr 1fr}}
@@ -247,7 +242,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .survey-source{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:2rem;text-align:center;
                grid-column:1/-1}
 
-/* ── For Owners ── */
 .owners{padding:5rem 0;background:var(--lgray)}
 .owners-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;margin-top:2rem}
 @media(min-width:900px){.owners-grid{grid-template-columns:1fr 1fr}}
@@ -277,7 +271,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .dp-s-full{background:rgba(220,38,38,.2);color:#F87171}
 .dp-action{font-size:.68rem;color:var(--teal);cursor:default;font-weight:600}
 
-/* ── Lead Form ── */
 .lead-form-section{padding:5rem 0;background:linear-gradient(135deg,var(--navy) 0%,#1a4a7a 100%)}
 .lead-form-inner{max-width:720px;margin:0 auto;text-align:center}
 .lead-form-inner .section-title{color:#fff}
@@ -305,7 +298,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
 .form-counter{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:1rem}
 .form-counter strong{color:var(--teal)}
 
-/* ── Footer ── */
 footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 .footer-grid{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:2.5rem}
 @media(min-width:600px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr}}
@@ -325,7 +317,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 .footer-tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;
             background:rgba(255,255,255,.07);color:rgba(255,255,255,.4)}
 
-/* ── WhatsApp Float ── */
 .wa-float{
   position:fixed;bottom:5.5rem;right:1.5rem;z-index:999;
   width:56px;height:56px;border-radius:50%;
@@ -336,7 +327,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 }
 .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(37,211,102,.55)}
 
-/* ── Toast / View Counter Overlay ── */
 .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;
        padding:.75rem 1.25rem;border-radius:var(--radius-sm);font-size:.82rem;
        box-shadow:var(--shadow-lg);z-index:999;display:none;border-left:3px solid var(--teal);
@@ -344,17 +334,14 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 .toast.show{display:block;animation:slideIn .3s ease}
 @keyframes slideIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-/* ── Animations ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .fade-up{opacity:0;animation:fadeUp .5s ease forwards}
 .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
 
-/* ── Status badge blink ── */
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
 .live-dot{display:inline-block;width:8px;height:8px;background:var(--green);
           border-radius:50%;animation:blink 2s infinite;margin-right:.4rem;vertical-align:middle}
 
-/* ── Mobile adjustments ── */
 @media(max-width:599px){
   .hero h1{font-size:2rem}
   .hero{padding:3.5rem 0 3rem}
@@ -366,7 +353,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
 </head>
 <body>
 
-<!-- ══ NAVBAR ══ -->
 <nav>
   <div class="container nav-inner">
     <a href="#" class="nav-logo">Kos<span>Now</span></a>
@@ -383,11 +369,9 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </nav>
 
-<!-- ══ HERO ══ -->
 <section class="hero">
   <div class="container">
     <div class="hero-grid">
-      <!-- Left: Copy + Form -->
       <div>
         <div class="hero-label fade-up">
           <span class="live-dot"></span> Khusus Area Undip Tembalang
@@ -401,7 +385,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
           <span>✓ Hubungi pemilik langsung</span>
         </div>
 
-        <!-- Hero waitlist mini form -->
         <div class="hero-form fade-up delay-3">
           <h3>Bergabung di Waitlist — Akses Awal</h3>
           <p>Jadilah yang pertama menggunakan KosNow sebelum dirilis ke publik.</p>
@@ -435,7 +418,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
         </div>
       </div>
 
-      <!-- Right: Phone Mockup -->
       <div class="phone-wrap">
         <div class="phone">
           <div class="phone-notch"></div>
@@ -459,7 +441,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
               Tembalang · <strong>3 pilihan ditemukan</strong>
             </div>
 
-            <!-- Kos Card 1 -->
             <div class="kos-card">
               <div class="kos-photo">
                 <span class="kos-photo-badge">TERSEDIA</span>
@@ -475,7 +456,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
               </div>
             </div>
 
-            <!-- Kos Card 2 -->
             <div class="kos-card">
               <div class="kos-photo" style="background:linear-gradient(135deg,#4a1a1a,#8a2a2a)">
                 <span class="kos-photo-badge kos-photo-badge-red">PENUH</span>
@@ -491,7 +471,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
               </div>
             </div>
 
-            <!-- CTA bar -->
             <div class="phone-cta-bar">
               <div class="phone-cta-btn">Hubungi via WhatsApp</div>
             </div>
@@ -502,7 +481,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ STATS BAR ══ -->
 <section class="stats-bar">
   <div class="container">
     <div class="stats-grid">
@@ -529,7 +507,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ PROBLEM ══ -->
 <section class="problem">
   <div class="container">
     <div class="text-center">
@@ -560,7 +537,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ SOLUTION / FEATURES ══ -->
 <section class="solution" id="fitur">
   <div class="container">
     <div class="text-center">
@@ -603,7 +579,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ HOW IT WORKS ══ -->
 <section class="how" id="cara-kerja">
   <div class="container">
     <div class="text-center">
@@ -643,7 +618,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ SOCIAL PROOF ══ -->
 <section class="social" id="testimoni">
   <div class="container">
     <div class="text-center">
@@ -687,7 +661,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
       </div>
     </div>
 
-    <!-- Survey Data Banner -->
     <div class="survey-banner">
       <div class="survey-stat">
         <div class="survey-num">30</div>
@@ -708,7 +681,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ FOR OWNERS ══ -->
 <section class="owners" id="pemilik">
   <div class="container">
     <div class="owners-grid">
@@ -751,7 +723,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
         </div>
       </div>
 
-      <!-- Dashboard Preview -->
       <div class="dashboard-preview">
         <div class="dp-header">📊 Dashboard Pemilik Kos</div>
         <div class="dp-kpi-row">
@@ -799,7 +770,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ LEAD FORM ══ -->
 <section class="lead-form-section" id="daftar">
   <div class="container">
     <div class="lead-form-inner">
@@ -849,11 +819,10 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
           </form>
         </div>
 
-        <!-- Success state (hidden by default) -->
         <div id="form-success" class="form-success">
           <div class="form-success-icon">🎉</div>
           <div class="form-success-title">Kamu sudah terdaftar!</div>
-          <div class="form-success-sub">Terima kasih sudah bergabung di waitlist KosNow. Silakan tekan tombol Kirim di WhatsApp untuk menyelesaikan pendaftaran. Kami akan menghubungi kamu saat platform siap diluncurkan di Tembalang!</div>
+          <div class="form-success-sub">Terima kasih sudah bergabung di waitlist KosNow. Kami akan menghubungi kamu saat platform siap diluncurkan di Tembalang!</div>
         </div>
 
         <div class="form-counter">
@@ -864,7 +833,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </section>
 
-<!-- ══ FOOTER ══ -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -908,7 +876,6 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </div>
 </footer>
 
-<!-- Floating WhatsApp Button -->
 <a href="https://wa.me/6285156784770?text=Halo%20KosNow%2C%20saya%20ingin%20tahu%20lebih%20lanjut%20tentang%20platform%20ini!"
    target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
@@ -916,13 +883,9 @@ footer{background:var(--navy-dark);padding:3rem 0 1.5rem}
   </svg>
 </a>
 
-<!-- Toast -->
 <div id="toast" class="toast"></div>
 
-<!-- ══ ANALYTICS & LEAD FORM LOGIC ══ -->
 <script type="module">
-
-// ─── Utility ─────────────────────────────────────────────────────
 function showToast(msg, duration = 3500) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -938,31 +901,16 @@ function validateEmail(e) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 }
 
-// ─── WhatsApp ────────────────────────────────────────────────────
-const WA_NUMBER = '6285156784770'; // 0851-5678-4770
-
-const ROLE_LABEL = {
-  'mahasiswa-baru': 'Mahasiswa baru (Sem. 1–2)',
-  'mahasiswa-pindah': 'Mahasiswa pindah kos',
-  'pemilik-kos': 'Pemilik kos Tembalang',
-  'lainnya': 'Lainnya'
-};
-
-function buildWaUrl({ name, email, role, phone, prodi }) {
-  const lines = [
-    'Halo KosNow! Saya ingin bergabung di *Waitlist Akses Awal*.',
-    '',
-    `*Nama:* ${name}`,
-    `*Email:* ${email}`,
-    `*Peran:* ${ROLE_LABEL[role] || role}`,
-  ];
-  if (phone) lines.push(`*No. HP/WA:* ${phone}`);
-  if (prodi) lines.push(`*Prodi/Fakultas:* ${prodi}`);
-  lines.push('', 'Mohon info peluncurannya ya. Terima kasih!');
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+function trackGaLead(formName, role) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'generate_lead', {
+      event_category: 'engagement',
+      event_label: formName,
+      user_role: role
+    });
+  }
 }
 
-// ─── Capability init ─────────────────────────────────────────────
 let db = null;
 let leadCount = 0;
 
@@ -972,7 +920,6 @@ async function initDb() {
   } catch { db = null; }
 }
 
-// ─── Page View Analytics ──────────────────────────────────────────
 async function trackPageView() {
   if (!db) return;
   try {
@@ -999,9 +946,8 @@ function updateLeadCount(n) {
   if (el) el.textContent = n > 0 ? n.toLocaleString('id') : '...';
 }
 
-// ─── Lead Form Handler ────────────────────────────────────────────
 async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
-  const form   = document.getElementById(formId);
+  const form = document.getElementById(formId);
   const submit = document.getElementById(submitId);
   const statusEl = document.getElementById(statusId);
   if (!form) return;
@@ -1009,29 +955,27 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const name  = form.querySelector('[name="name"]').value.trim();
+    const name = form.querySelector('[name="name"]').value.trim();
     const email = form.querySelector('[name="email"]').value.trim();
-    const role  = form.querySelector('[name="role"]').value;
+    const role = form.querySelector('[name="role"]').value;
     const phone = form.querySelector('[name="phone"]')?.value.trim() || '';
     const prodi = form.querySelector('[name="prodi"]')?.value.trim() || '';
 
     if (!name || !email || !role) {
-      setStatus(statusEl, '⚠️ Lengkapi semua field yang wajib diisi.', 'error'); return;
+      setStatus(statusEl, '⚠️ Lengkapi semua field yang wajib diisi.', 'error');
+      return;
     }
     if (!validateEmail(email)) {
-      setStatus(statusEl, '⚠️ Format email tidak valid.', 'error'); return;
+      setStatus(statusEl, '⚠️ Format email tidak valid.', 'error');
+      return;
     }
 
-    // Buka WhatsApp dengan pesan otomatis sesuai isi form
-    const waUrl = buildWaUrl({ name, email, role, phone, prodi });
-    const win = window.open(waUrl, '_blank');
-    if (!win) window.location.href = waUrl; // fallback jika popup diblokir
-
     submit.disabled = true;
-    submit.textContent = 'Membuka WhatsApp...';
-    setStatus(statusEl, '⏳ Membuka WhatsApp...', 'info');
+    submit.textContent = 'Mendaftarkan...';
+    setStatus(statusEl, '⏳ Menyimpan pendaftaran...', 'info');
 
-    // Save to db if available
+    trackGaLead(isHero ? 'hero_waitlist_form' : 'waitlist_form', role);
+
     if (db) {
       try {
         const leadsCol = db.collection('leads');
@@ -1045,7 +989,6 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
           timestamp: new Date().toISOString(),
         });
 
-        // Update lead count in stats
         const statsRef = db.doc('stats/global');
         const snap = await statsRef.get();
         const data = snap.exists ? snap.data() : {};
@@ -1053,14 +996,11 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
         await statsRef.set({ ...data, leads: newLeads });
         updateLeadCount(newLeads);
         leadCount = newLeads;
-
       } catch (dbErr) {
         console.warn('DB save error:', dbErr);
-        // Continue to show success anyway — data partially saved
       }
     }
 
-    // Show success
     if (!isHero) {
       document.getElementById('main-form-container').style.display = 'none';
       document.getElementById('form-success').style.display = 'block';
@@ -1071,17 +1011,16 @@ async function handleLeadSubmit(formId, submitId, statusId, isHero = false) {
         heroForm.innerHTML =
           '<div style="text-align:center;padding:1rem">' +
           '<div style="font-size:2rem;margin-bottom:.5rem">🎉</div>' +
-          '<div style="font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.35rem">Tinggal satu langkah lagi!</div>' +
-          '<div style="font-size:.85rem;color:rgba(255,255,255,.65)">Tekan Kirim di WhatsApp untuk menyelesaikan pendaftaran.</div>' +
+          '<div style="font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.35rem">Kamu sudah terdaftar!</div>' +
+          '<div style="font-size:.85rem;color:rgba(255,255,255,.65)">Terima kasih telah bergabung di waitlist KosNow.</div>' +
           '</div>';
       }
     }
 
-    showToast('✅ Lanjutkan kirim pesan di WhatsApp ya!');
+    showToast('✅ Pendaftaran waitlist berhasil!');
   });
 }
 
-// ─── Scroll animations (IntersectionObserver) ─────────────────────
 function initScrollAnimations() {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1101,7 +1040,6 @@ function initScrollAnimations() {
   });
 }
 
-// ─── Boot ─────────────────────────────────────────────────────────
 (async () => {
   await initDb();
   await trackPageView();
@@ -1109,28 +1047,6 @@ function initScrollAnimations() {
   handleLeadSubmit('main-lead-form', 'main-lead-submit', 'main-status', false);
   initScrollAnimations();
 })();
-</script>
-
-<!-- Google Analytics 4 (GA4) — Pasang ID tracking kamu di sini -->
-<!-- Ganti G-XXXXXXXXXX dengan Measurement ID GA4 kamu dari Google Analytics -->
-<!--
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH3P33J0M1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-HH3P33J0M1');
-
-  const leadForm = document.getElementById('main-lead-form');
-  if (leadForm) {
-    leadForm.addEventListener('submit', () => {
-      gtag('event', 'generate_lead', {
-        event_category: 'engagement',
-        event_label: 'waitlist_form'
-      });
-    });
-  }
 </script>
 </body>
 </html>
